@@ -1,4 +1,5 @@
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <assert.h>
 #include <string.h>
@@ -9,6 +10,26 @@ enum { COLOR_TEXT, COLOR_ACCENT, COLOR_DIM };
 
 static char screen[10][22], position[12];
 static int paints;
+enum { MOD_FM = 1, RADIO_TX = 2 };
+static struct {
+    uint32_t freq, tx_freq;
+    uint16_t rx_tone, tx_tone;
+    int mod, power;
+    bool wfm, rx_only;
+} gVfo;
+static bool peeking, busy, refuse, channel_mode;
+static int applied, attempts;
+static int RADIO_State(void) { return busy ? RADIO_TX : 0; }
+static void APP_OwnSide(void) { peeking = false; }
+static bool APP_TuneFreq(uint32_t freq) {
+    assert(!peeking && !busy);
+    attempts++;
+    if (refuse) return false;
+    channel_mode = false;
+    gVfo.freq = freq;
+    return true;
+}
+static void RADIO_Apply(void) { applied++; }
 static void Clear(const char *title, const char *index) {
     assert(!strcmp(title, "REPEATERBOOK"));
     assert(strlen(index) < sizeof(position));

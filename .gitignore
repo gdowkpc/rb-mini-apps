@@ -1,0 +1,14 @@
+# Keep exports, generated directories and device images local.
+*.json
+!demo.json
+/*.c
+!/RepeaterBook-demo.c
+*.img
+*.ufw
+*.bin
+*.obj
+*.exe
+/keys-test
+/build/
+/private/
+.env*

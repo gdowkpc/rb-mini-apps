@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "Callsign": "DEMO 1",
+      "Nearest City": "NORTH RIDGE",
+      "Frequency": "146.94000",
+      "Input Freq": "146.34000",
+      "PL": "100.0",
+      "TSQ": "",
+      "Use": "OPEN",
+      "FM Analog": "Yes",
+      "Operational Status": "On-air"
+    },
+    {
+      "Callsign": "DEMO 2",
+      "Nearest City": "LAKE VIEW",
+      "Frequency": "444.50000",
+      "Input Freq": "449.50000",
+      "PL": "D023",
+      "TSQ": "D023",
+      "Use": "OPEN",
+      "FM Analog": "Yes",
+      "Operational Status": "On-air"
+    },
+    {
+      "Callsign": "DEMO 3",
+      "Nearest City": "SOUTH HILL",
+      "Frequency": "147.12000",
+      "Input Freq": "147.72000",
+      "PL": "",
+      "TSQ": "",
+      "Use": "OPEN",
+      "FM Analog": "Yes",
+      "Operational Status": "On-air"
+    }
+  ]
+}
